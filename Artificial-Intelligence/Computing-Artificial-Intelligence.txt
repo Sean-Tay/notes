@@ -75,18 +75,22 @@ Artificial Intelligence:
 
 				Other Mechanisms:
 					Quantization: A Compression technique that reduces the precision of the Weights and Activations, reducing the Computational and Memory Requirements when running the Model.
-						# Integer-based Quantization:
+						Integer-based Quantization:
 							q8_0
+
+							oQ6e: Mixed-Precision Quant; designed with varying precision in the parts of the Model Architecture where it matters.
+								For MTP Models, having the Head at Full Precision is important.
+
 							q4_0
 
-						# Floating-point based Quantization:
+						Floating-point based Quantization:
 							bf16: Uncompressed, full 16-bit Floating Point values.
 
 							mxfp8
 
-							nvfp4 
-								# Non-uniform Floating Point Scale, naturally grouping more precision around 0, which is where Model Weights usually live anyway.
-								# Scales better with Nvidia / Apple M5 Hardware, delivering ~20% faster Token generation and cuts accuracy loss from typical quantization in half compared to traditional Integer-based Quantization.
+							nvfp4:
+								Non-uniform Floating Point Scale, naturally grouping more precision around 0, which is where Model Weights usually live anyway.
+								Scales better with Nvidia / Apple M5 Hardware, delivering ~20% faster Token generation and cuts accuracy loss from typical quantization in half compared to traditional Integer-based Quantization.
 
 					(Deepseek) Token-Entry Merging: Shares a Latent Vector across multiple Tokens. Not every Layer in the LLM will merge Tokens, to preserve the quality.
 						Note: This means that in terms of visible conversational history the LLM will interpret a slightly different version of what we see.
