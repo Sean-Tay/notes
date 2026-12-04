@@ -21,6 +21,9 @@ Spring / Springboot:
 	Details:
 		Spring / Springboot may seem bloated and heavyweight, but that is because it provides a superb set of Industrial Strength Solutions suited for Heavy Enterprise Applications.
 
+		Configuration Behaviour: Looks for .properties Files in the Classpath and within any "config" Folder at the Working Directory.
+			If the "local" Configuration Profile is activated, it will try to look for the "application-local.properties" File.
+
 		Java:
 			// Configuration: Register Beans here to allow Spring to automatically send these into Spring Components:
 				// Tip: A Bean that defines other Beans.
