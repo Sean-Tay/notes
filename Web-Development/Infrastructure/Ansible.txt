@@ -402,8 +402,16 @@ Ansible:
 		# Display all Facts from Machine(s):
 		ansible -i <inventory-file-path> -m setup
 
-		# Store sensitive Variables via Ansible Vault:
-		ansible-vault create <encrypted-variable-file>.yml
+		# ansible-vault:
+			# Note: The ansible-vault CLI does not connect to Ansible Tower; running the commands below has no side-effects.
+			# Typical Pattern: Store the Credential used to encrypt the Secrets on Ansible Tower; the encrypted Payload can then be safely stored in code.
+
+			# Store sensitive Variables via Ansible Vault:
+			ansible-vault encrypt <plaintext-file>
+
+			# Read sensitive Variables via Ansible Vault:
+			ansible-vault view <encrypted-file> | cat # Will not change <encrypted-file>
+			ansible-vault decrypt <encrypted-file> # Will change <encrypted-file>
 
 		# Find Roles available on Ansible Galaxy
 		ansible-galaxy search <search-term> --platform <os>
